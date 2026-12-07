@@ -1,7 +1,5 @@
 """Read a text file and save its content on a single line."""
 
-from pathlib import Path
-
 
 def read_lines(file_path):
     """Read the file and remove the line endings."""
@@ -26,23 +24,22 @@ def save_text(file_path, text):
 
 
 def main():
-    """Read, join, and save the text."""
-    folder = Path(__file__).resolve().parent
-    input_path = folder / "input.txt"
-    output_path = folder / "output.txt"
+    """Ask for file paths, then read, join, and save the text."""
+    input_path = input("Enter the original text file path: ")
+    output_path = input("Enter the new text file path: ")
 
     try:
         lines = read_lines(input_path)
         text = join_lines(lines)
         save_text(output_path, text)
-    except FileNotFoundError:
-        print("The file input.txt was not found.")
+    except FileNotFoundError as error:
+        print(f"A file or folder was not found: {error}")
     except UnicodeDecodeError:
         print("The input file must be saved with UTF-8 encoding.")
     except OSError as error:
         print(f"Could not read or write the files: {error}")
     else:
-        print("Text saved successfully in output.txt.")
+        print(f"Text saved successfully in {output_path}.")
 
 
 if __name__ == "__main__":
