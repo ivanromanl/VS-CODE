@@ -1,0 +1,17 @@
+[
+    {
+        "name": "Pikachu",
+        "type": "Electric",
+        "level": 10
+    },
+    {
+        "name": "Charmander",
+        "type": "Fire",
+        "level": 5
+    },
+    {
+        "name": "Squirtle",
+        "type": "Water",
+        "level": 5
+    }
+]
